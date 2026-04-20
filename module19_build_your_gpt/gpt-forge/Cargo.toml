@@ -1,0 +1,52 @@
+[package]
+name = "gpt-forge"
+version = "0.1.0"
+edition = "2021"
+description = "Build, train, and run your own GPT language model from scratch in Rust"
+
+[dependencies]
+# ML framework — Rust-native with CUDA support
+candle-core = "0.8"
+candle-nn = "0.8"
+
+# Tokenizer — HuggingFace's fast BPE tokenizer
+# "http" feature enables Tokenizer::from_pretrained() to download from HuggingFace Hub
+tokenizers = { version = "0.21", features = ["http"] }
+
+# Interactive CLI
+dialoguer = { version = "0.11", features = ["fuzzy-select"] }
+console = "0.15"
+indicatif = "0.17"
+
+# Serialization and config
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Async HTTP for dataset downloads
+reqwest = { version = "0.12", features = ["blocking", "stream"] }
+
+# Random number generation
+rand = "0.8"
+
+# Error handling
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Memory-mapped files for large datasets
+memmap2 = "0.9"
+
+# Half-precision floats
+half = "2"
+
+[features]
+default = ["cuda"]
+cuda = ["candle-core/cuda", "candle-nn/cuda"]
+cpu = []
+
+[profile.release]
+opt-level = 3
+lto = "thin"

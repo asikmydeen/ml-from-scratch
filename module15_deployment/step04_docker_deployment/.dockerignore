@@ -1,0 +1,64 @@
+# Version control
+.git
+.gitignore
+
+# Python artifacts
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ML artifacts (large files!)
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.gguf
+model_weights/
+checkpoints/
+
+# Data files
+data/
+datasets/
+*.csv
+*.parquet
+*.jsonl
+
+# Documentation (not needed in image)
+*.md
+docs/
+notebooks/
+*.ipynb
+
+# Docker files (avoid recursive context)
+Dockerfile
+docker-compose*.yml
+docker_compose*.yml
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets (never include these!)
+.env
+.env.*
+secrets/
+credentials*
+*.key
+*.pem

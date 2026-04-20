@@ -1,0 +1,33 @@
+# =============================================================
+# Prometheus Configuration for ML Monitoring
+# =============================================================
+
+global:
+  scrape_interval: 15s          # How often to collect metrics
+  evaluation_interval: 15s      # How often to evaluate rules
+  scrape_timeout: 10s           # Timeout for each scrape
+
+scrape_configs:
+  # ML API server metrics
+  - job_name: 'ml-api'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['ml-api:8000']
+        labels:
+          service: 'ml-api'
+          environment: 'production'
+
+  # Nginx metrics (requires nginx-prometheus-exporter)
+  # - job_name: 'nginx'
+  #   static_configs:
+  #     - targets: ['nginx-exporter:9113']
+
+  # Redis metrics (requires redis-exporter)
+  # - job_name: 'redis'
+  #   static_configs:
+  #     - targets: ['redis-exporter:9121']
+
+  # Node metrics (host system: CPU, memory, disk)
+  # - job_name: 'node'
+  #   static_configs:
+  #     - targets: ['node-exporter:9100']

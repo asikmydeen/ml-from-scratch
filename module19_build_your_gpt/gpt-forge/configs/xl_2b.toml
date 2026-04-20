@@ -1,0 +1,33 @@
+# GPT Forge — XL (2B) Preset
+#
+# ~2 billion parameters. Requires >= 40 GB VRAM (e.g. A100, L40S).
+# Uses no bias and no dropout. Aggressive gradient accumulation for
+# a large effective batch size on a single GPU.
+
+dataset = "openwebtext"
+output_dir = "output/xl_2b"
+data_dir = "data"
+
+[model]
+vocab_size = 50257
+d_model = 2560
+n_heads = 20
+n_layers = 32
+d_ff = 10240
+max_seq_len = 2048
+dropout = 0.0
+bias = false
+
+[training]
+num_epochs = 1
+batch_size = 2
+learning_rate = 1e-4
+min_lr = 1e-5
+warmup_steps = 2000
+weight_decay = 0.1
+grad_accum_steps = 32
+max_grad_norm = 1.0
+mixed_precision = true
+log_interval = 10
+checkpoint_interval = 250
+eval_interval = 125

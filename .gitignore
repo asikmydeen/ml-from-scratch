@@ -1,0 +1,16 @@
+# Rust build artifacts
+**/target/
+
+# Large data files
+module19_build_your_gpt/gpt-forge/data/*.json
+module19_build_your_gpt/gpt-forge/data/*.txt
+module19_build_your_gpt/gpt-forge/data/*.bin
+
+# Model outputs/checkpoints
+module19_build_your_gpt/gpt-forge/output/
+
+# General
+*.safetensors
+__pycache__/
+*.pyc
+.env
